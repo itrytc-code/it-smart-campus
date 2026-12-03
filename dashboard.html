@@ -1,0 +1,1742 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>IT SMART CAMPUS | Admin Dashboard</title>
+
+<style>
+
+/* =====================================
+   1. รูปแบบพื้นฐานเว็บไซต์
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #edf7f3;
+    color: #183b40;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+header {
+    background: linear-gradient(
+        120deg,
+        #075b55,
+        #147f91
+    );
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    margin: 10px 0;
+}
+
+header small {
+    letter-spacing: 2px;
+    color: #c6f4e5;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    border: 1px solid #d2e8e1;
+    box-shadow: 0 4px 15px #155b5510;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+input,
+button {
+    font: inherit;
+    padding: 12px;
+    border: 1px solid #b8d6d1;
+    border-radius: 10px;
+}
+
+input {
+    background: #f7fcfa;
+    color: #183b40;
+}
+
+button {
+    background: #087e70;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #075b55;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+a {
+    color: #087e70;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* =====================================
+   2. หน้าเข้าสู่ระบบ
+===================================== */
+
+.login-box {
+    max-width: 440px;
+    margin: 40px auto;
+}
+
+.login-box input {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.login-box button {
+    width: 100%;
+}
+
+.login-box label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+#loginStatus {
+    color: #b91c1c;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   3. แถบเครื่องมือ
+===================================== */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.toolbar label {
+    font-weight: bold;
+}
+
+.spacer {
+    flex: 1;
+}
+
+.logout {
+    background: #c24141;
+}
+
+.logout:hover {
+    background: #991b1b;
+}
+
+.export {
+    background: #15803d;
+}
+
+#status {
+    color: #52716e;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   4. กล่องสรุปสถิติ
+===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.metric {
+    background: white;
+    border: 1px solid #d2e8e1;
+    border-radius: 18px;
+    padding: 22px 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px #155b5510;
+}
+
+.metric .emoji {
+    font-size: 28px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 38px;
+    color: #087e70;
+    margin: 10px 0;
+}
+
+.metric span {
+    font-size: 14px;
+    color: #52716e;
+}
+
+
+/* =====================================
+   5. กราฟความสนใจ
+===================================== */
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 18px;
+}
+
+.interest-item {
+    margin: 18px 0;
+}
+
+.interest-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.bar {
+    height: 12px;
+    border-radius: 20px;
+    background: #e5efec;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #087e70,
+        #34d399
+    );
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+
+/* =====================================
+   6. ตารางอันดับหุ่นยนต์
+===================================== */
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid #e1eeea;
+    font-size: 14px;
+}
+
+th {
+    background: #eaf6f1;
+    color: #075b55;
+}
+
+.robot-color {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    border: 1px solid #a8c5bf;
+    border-radius: 5px;
+    vertical-align: middle;
+}
+
+.heart {
+    color: #c52e68;
+    font-weight: bold;
+}
+
+.note {
+    color: #52716e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #52716e;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   7. รองรับโทรศัพท์มือถือ
+===================================== */
+
+@media (max-width: 850px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 10px;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    .metric strong {
+        font-size: 30px;
+    }
+
+    .toolbar input,
+    .toolbar button {
+        width: 100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     8. ส่วนหัวเว็บไซต์
+===================================== -->
+
+<header>
+
+    <small>
+        INFORMATION TECHNOLOGY • RYTC
+    </small>
+
+    <h1>IT SMART CAMPUS</h1>
+
+    <div>ADMIN DASHBOARD V6.0</div>
+
+    <p>ระบบสรุปสถิติการเข้าร่วมกิจกรรม</p>
+
+</header>
+
+<main>
+
+    <!-- =================================
+         9. หน้าเข้าสู่ระบบ
+    ================================= -->
+
+    <section id="loginPanel" class="login-box">
+
+        <h2>🔐 เข้าสู่ระบบผู้ดูแล</h2>
+
+        <p class="note">
+            สำหรับครูและเจ้าหน้าที่ผู้รับผิดชอบกิจกรรม
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">อีเมล</label>
+
+            <input
+                id="email"
+                type="email"
+                autocomplete="username"
+                placeholder="กรอกอีเมลผู้ดูแล"
+                required
+            >
+
+            <label for="password">รหัสผ่าน</label>
+
+            <input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="กรอกรหัสผ่าน"
+                required
+            >
+
+            <button id="loginButton" type="submit">
+                เข้าสู่ระบบ
+            </button>
+
+        </form>
+
+        <p id="loginStatus" role="status"></p>
+
+        <a href="index.html">
+            ← กลับหน้าเกม IT SMART CAMPUS
+        </a>
+
+    </section>
+
+
+    <!-- =================================
+         10. หน้าหลัก Dashboard
+    ================================= -->
+
+    <div id="dashboard" hidden>
+
+        <section>
+
+            <div class="toolbar">
+
+                <label for="date">
+                    📅 เลือกวันที่
+                </label>
+
+                <input type="date" id="date">
+
+                <button id="load">
+                    ดูสถิติ
+                </button>
+
+                <button id="csv" class="export" disabled>
+                    ดาวน์โหลด CSV
+                </button>
+
+                <div class="spacer"></div>
+
+                <button id="logout" class="logout">
+                    ออกจากระบบ
+                </button>
+
+            </div>
+
+            <p id="adminInfo" class="note"></p>
+
+            <p id="status" role="status">
+                กำลังโหลดข้อมูล...
+            </p>
+
+            <a href="index.html">
+                ← กลับหน้าเกม
+            </a>
+
+        </section>
+
+
+        <!-- =============================
+             11. กล่องแสดงสถิติ
+        ============================= -->
+
+        <div class="stats">
+
+            <div class="metric">
+
+                <div class="emoji">👥</div>
+
+                <strong id="visitorCount">0</strong>
+
+                <span>ผู้เข้าชม (บัญชี)</span>
+
+            </div>
+
+            <div class="metric">
+
+                <div class="emoji">🤖</div>
+
+                <strong id="robotCount">0</strong>
+
+                <span>หุ่นยนต์ทั้งหมด</span>
+
+            </div>
+
+            <div class="metric">
+
+                <div class="emoji">❤️</div>
+
+                <strong id="heartCount">0</strong>
+
+                <span>หัวใจทั้งหมด</span>
+
+            </div>
+
+            <div class="metric">
+
+                <div class="emoji">🎓</div>
+
+                <strong id="applyCount">0</strong>
+
+                <span>สนใจสมัครเรียน IT</span>
+
+            </div>
+
+        </div>
+
+        <div class="layout">
+
+
+            <!-- =========================
+                 12. กราฟความสนใจ
+            ========================= -->
+
+            <section>
+
+                <h2>📊 สถิติความสนใจด้าน IT</h2>
+
+                <p class="note">
+                    แสดงความสนใจทั้ง 16 รายการ
+                    ผู้เล่นสามารถเลือกได้มากกว่า 1 รายการ
+                </p>
+
+                <div id="interestChart"></div>
+
+            </section>
+
+
+            <!-- =========================
+                 13. อันดับหุ่นยนต์
+            ========================= -->
+
+            <section>
+
+                <h2>🏆 Top 10 หุ่นยนต์ยอดนิยม</h2>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>อันดับ</th>
+                                <th>ชื่อหุ่นยนต์</th>
+                                <th>ประเภท</th>
+                                <th>สี</th>
+                                <th>♥</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="ranking"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- =============================
+             14. สรุปผลการเข้าร่วม
+        ============================= -->
+
+        <section>
+
+            <h2>📈 สรุปผลการเข้าร่วมกิจกรรม</h2>
+
+            <p id="conversionRate"></p>
+
+            <p id="popularInterest"></p>
+
+            <p id="admissionRate"></p>
+
+            <p class="note">
+                จำนวนผู้เข้าชมเป็นจำนวนบัญชี
+                ไม่ใช่จำนวนบุคคลที่ยืนยันตัวตน
+                และความสนใจสมัครเรียน
+                ไม่ใช่ยอดสมัครเรียนจริง
+            </p>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+
+    แผนกวิชาเทคโนโลยีสารสนเทศ
+    • วิทยาลัยเทคนิคระยอง
+
+</footer>
+
+<script type="module">
+
+
+/* =====================================
+   15. นำเข้า Firebase SDK
+===================================== */
+
+import {
+    initializeApp
+} from
+'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged,
+    setPersistence,
+    browserSessionPersistence
+} from
+'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+
+import {
+    getDatabase,
+    ref,
+    get
+} from
+'https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js';
+
+
+/* =====================================
+   16. Firebase Config บัญชีใหม่
+===================================== */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyAdSRWT82YGBNM4OixYJz7ZZ2s86jtImQg",
+
+    authDomain:
+        "it-smart-campus-rytc.firebaseapp.com",
+
+    databaseURL:
+        "https://it-smart-campus-rytc-default-rtdb.asia-southeast1.firebasedatabase.app",
+
+    projectId:
+        "it-smart-campus-rytc",
+
+    storageBucket:
+        "it-smart-campus-rytc.firebasestorage.app",
+
+    messagingSenderId:
+        "260562969654",
+
+    appId:
+        "1:260562969654:web:d3f585fab70080f6862497",
+
+    measurementId:
+        "G-902BQH5KCT"
+
+};
+
+
+/* =====================================
+   17. เริ่มต้นระบบ
+===================================== */
+
+const app = initializeApp(
+    firebaseConfig,
+    'adminDashboard'
+);
+
+const auth = getAuth(app);
+
+const db = getDatabase(app);
+
+const $ = id =>
+    document.getElementById(id);
+
+let isAdmin = false;
+
+let csvRows = [];
+
+let loadedDate = '';
+
+let requestId = 0;
+
+
+/* =====================================
+   18. ความสนใจด้าน IT ทั้ง 16 รายการ
+===================================== */
+
+const labels = {
+
+    ai: 'AI ปัญญาประดิษฐ์',
+
+    code: 'เขียนโปรแกรม',
+
+    game: 'เกมและ E-Sport',
+
+    iot: 'หุ่นยนต์และ IoT',
+
+    design: 'กราฟิก',
+
+    network: 'เครือข่าย',
+
+    web: 'สร้างเว็บไซต์',
+
+    apply: 'สนใจสมัครเรียน IT',
+
+    security: 'Cyber Security',
+
+    mobile: 'พัฒนาแอปพลิเคชัน',
+
+    database: 'ฐานข้อมูล',
+
+    cloud: 'Cloud Computing',
+
+    data: 'Data Science',
+
+    hardware: 'ประกอบและซ่อมคอมพิวเตอร์',
+
+    xr: '3D และ AR/VR',
+
+    ux: 'UX/UI Design'
+
+};
+
+
+/* =====================================
+   19. กำหนดวันที่ตามเวลาไทย
+===================================== */
+
+const today = new Date(
+    Date.now() + 25200000
+).toISOString().slice(0, 10);
+
+$('date').value = today;
+
+$('date').max = today;
+
+function dateToDay(date) {
+
+    return String(
+
+        Math.floor(
+
+            Date.parse(
+                date + 'T00:00:00Z'
+            ) / 86400000
+
+        )
+
+    );
+
+}
+
+
+/* =====================================
+   20. ตั้งค่าการเข้าสู่ระบบ
+===================================== */
+
+let persistenceReady = false;
+
+try {
+
+    await setPersistence(
+        auth,
+        browserSessionPersistence
+    );
+
+    persistenceReady = true;
+
+} catch (error) {
+
+    $('loginStatus').textContent =
+        'ไม่สามารถตั้งค่าการเข้าสู่ระบบได้';
+
+    $('loginButton').disabled = true;
+
+}
+
+
+/* =====================================
+   21. ตรวจสอบสิทธิ์ผู้ดูแล
+===================================== */
+
+onAuthStateChanged(auth, async user => {
+
+    isAdmin = false;
+
+    requestId++;
+
+    csvRows = [];
+
+    loadedDate = '';
+
+    $('csv').disabled = true;
+
+    $('load').disabled = false;
+
+    $('dashboard').hidden = true;
+
+    $('loginPanel').hidden = false;
+
+    clearDashboard();
+
+    if (!persistenceReady || !user || user.isAnonymous) {
+
+        return;
+
+    }
+
+    try {
+
+        const snapshot = await get(
+
+            ref(
+                db,
+                'admins/' + user.uid
+            )
+
+        );
+
+        if (auth.currentUser?.uid !== user.uid) {
+
+            return;
+
+        }
+
+        if (snapshot.val() !== true) {
+
+            $('loginStatus').textContent =
+                'บัญชีนี้ไม่มีสิทธิ์ผู้ดูแล';
+
+            await signOut(auth);
+
+            return;
+
+        }
+
+        isAdmin = true;
+
+        $('loginStatus').textContent = '';
+
+        $('loginPanel').hidden = true;
+
+        $('dashboard').hidden = false;
+
+        $('adminInfo').textContent =
+            'ผู้ดูแล: ' + user.email;
+
+        await loadData();
+
+    } catch (error) {
+
+        isAdmin = false;
+
+        $('dashboard').hidden = true;
+
+        $('loginPanel').hidden = false;
+
+        $('loginStatus').textContent =
+            'ไม่สามารถตรวจสอบสิทธิ์ผู้ดูแลได้';
+
+        await signOut(auth).catch(() => {});
+
+    }
+
+});
+
+
+/* =====================================
+   22. เข้าสู่ระบบด้วยอีเมล
+===================================== */
+
+$('loginForm').addEventListener(
+    'submit',
+    async event => {
+
+        event.preventDefault();
+
+        if (!persistenceReady) return;
+
+        $('loginButton').disabled = true;
+
+        $('loginStatus').textContent =
+            'กำลังเข้าสู่ระบบ...';
+
+        try {
+
+            await signInWithEmailAndPassword(
+
+                auth,
+
+                $('email').value.trim(),
+
+                $('password').value
+
+            );
+
+            $('password').value = '';
+
+        } catch (error) {
+
+            $('loginStatus').textContent =
+                'เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบอีเมล รหัสผ่าน และการตั้งค่า Authentication';
+
+        } finally {
+
+            $('loginButton').disabled = false;
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   23. ออกจากระบบ
+===================================== */
+
+$('logout').onclick = async () => {
+
+    try {
+
+        await signOut(auth);
+
+        $('loginStatus').textContent =
+            'ออกจากระบบเรียบร้อยแล้ว';
+
+    } catch (error) {
+
+        $('status').textContent =
+            'ไม่สามารถออกจากระบบได้';
+
+    }
+
+};
+
+
+/* =====================================
+   24. โหลดข้อมูลจาก Firebase
+===================================== */
+
+async function loadData() {
+
+    if (!isAdmin) {
+
+        return;
+
+    }
+
+    const selectedDate = $('date').value;
+
+    if (
+        !selectedDate ||
+        selectedDate > today ||
+        !Number.isFinite(
+            Date.parse(selectedDate + 'T00:00:00Z')
+        )
+    ) {
+
+        $('status').textContent =
+            'กรุณาเลือกวันที่ให้ถูกต้อง';
+
+        return;
+
+    }
+
+    const currentRequest = ++requestId;
+
+    $('load').disabled = true;
+
+    $('csv').disabled = true;
+
+    csvRows = [];
+
+    loadedDate = '';
+
+    clearDashboard();
+
+    $('status').textContent =
+        'กำลังโหลดข้อมูล...';
+
+    try {
+
+        const user = auth.currentUser;
+
+        if (!user || user.isAnonymous) {
+
+            throw new Error('กรุณาเข้าสู่ระบบใหม่');
+
+        }
+
+        const adminSnapshot = await get(
+
+            ref(db, 'admins/' + user.uid)
+
+        );
+
+        if (currentRequest !== requestId) return;
+
+        if (adminSnapshot.val() !== true) {
+
+            await signOut(auth);
+
+            $('loginStatus').textContent =
+                'บัญชีนี้ไม่มีสิทธิ์ผู้ดูแลแล้ว';
+
+            return;
+
+        }
+
+        const day = dateToDay(selectedDate);
+
+        const [
+
+            robotSnapshot,
+
+            likeSnapshot,
+
+            visitSnapshot
+
+        ] = await Promise.all([
+
+            get(
+                ref(db, 'robots/' + day)
+            ),
+
+            get(
+                ref(db, 'likes/' + day)
+            ),
+
+            get(
+                ref(db, 'visits/' + day)
+            )
+
+        ]);
+
+        if (
+
+            !isAdmin ||
+
+            currentRequest !== requestId ||
+
+            auth.currentUser?.uid !== user.uid
+
+        ) {
+
+            return;
+
+        }
+
+        const robots =
+            robotSnapshot.val() || {};
+
+        const likes =
+            likeSnapshot.val() || {};
+
+        const visits =
+            visitSnapshot.val() || {};
+
+        renderDashboard(
+
+            robots,
+
+            likes,
+
+            visits,
+
+            selectedDate
+
+        );
+
+        loadedDate = selectedDate;
+
+        $('status').textContent =
+            'โหลดข้อมูลสำเร็จ • วันที่ ' +
+            selectedDate;
+
+        $('csv').disabled = false;
+
+    } catch (error) {
+
+        if (currentRequest === requestId) {
+
+            $('status').textContent =
+                'โหลดข้อมูลไม่สำเร็จ: ' +
+                error.message;
+
+            clearDashboard();
+
+        }
+
+    } finally {
+
+        if (currentRequest === requestId) {
+
+            $('load').disabled = false;
+
+        }
+
+    }
+
+}
+
+
+/* =====================================
+   25. ล้างผลลัพธ์เดิม
+===================================== */
+
+function clearDashboard() {
+
+    for (const id of [
+
+        'visitorCount',
+
+        'robotCount',
+
+        'heartCount',
+
+        'applyCount'
+
+    ]) {
+
+        $(id).textContent = '—';
+
+    }
+
+    $('interestChart').replaceChildren();
+
+    $('ranking').replaceChildren();
+
+    $('conversionRate').textContent = '';
+
+    $('popularInterest').textContent = '';
+
+    $('admissionRate').textContent = '';
+
+}
+
+
+/* =====================================
+   26. ประมวลผลสถิติ
+===================================== */
+
+function renderDashboard(
+
+    robots,
+
+    likes,
+
+    visits,
+
+    selectedDate
+
+) {
+
+    const robotEntries =
+        Object.entries(robots);
+
+    const robotList =
+        Object.values(robots);
+
+    const visitorCount =
+        Object.keys(visits).length;
+
+    const robotCount =
+        robotList.length;
+
+    const getHearts = uid =>
+
+        Object.values(
+            likes[uid] || {}
+        ).filter(value => value === true).length;
+
+    const heartCount = robotEntries.reduce(
+
+        (total, [uid]) =>
+            total + getHearts(uid),
+
+        0
+
+    );
+
+    const applyCount = robotList.filter(
+
+        robot =>
+            robot.interests?.apply === true
+
+    ).length;
+
+    $('visitorCount').textContent =
+        visitorCount.toLocaleString('th-TH');
+
+    $('robotCount').textContent =
+        robotCount.toLocaleString('th-TH');
+
+    $('heartCount').textContent =
+        heartCount.toLocaleString('th-TH');
+
+    $('applyCount').textContent =
+        applyCount.toLocaleString('th-TH');
+
+
+    /* คำนวณความสนใจ */
+
+    const interests = Object.entries(labels).map(
+
+        ([key, label]) => ({
+
+            key: key,
+
+            label: label,
+
+            count: robotList.filter(
+
+                robot =>
+                    robot.interests?.[key] === true
+
+            ).length
+
+        })
+
+    );
+
+    interests.sort(
+        (a, b) => b.count - a.count
+    );
+
+
+    /* จัดอันดับหุ่นยนต์ */
+
+    const ranking = robotEntries.map(
+
+        ([uid, robot]) => ({
+
+            name: robot.name,
+
+            type: robot.type,
+
+            color: robot.color,
+
+            hearts: getHearts(uid)
+
+        })
+
+    ).sort(
+
+        (a, b) =>
+            b.hearts - a.hearts
+
+    ).slice(0, 10);
+
+
+    /* แสดงผล */
+
+    renderChart(interests, robotCount);
+
+    renderRanking(ranking);
+
+    renderSummary(
+
+        visitorCount,
+
+        robotCount,
+
+        applyCount,
+
+        interests
+
+    );
+
+
+    /* เตรียมข้อมูล CSV */
+
+    csvRows = [
+
+        ['IT SMART CAMPUS V6.0'],
+
+        ['วันที่', selectedDate],
+
+        [],
+
+        ['รายการ', 'จำนวน'],
+
+        ['ผู้เข้าชม (บัญชี)', visitorCount],
+
+        ['หุ่นยนต์', robotCount],
+
+        ['หัวใจทั้งหมด', heartCount],
+
+        ['สนใจสมัครเรียน IT', applyCount],
+
+        [],
+
+        ['ความสนใจ', 'จำนวนบัญชี'],
+
+        ...interests.map(
+
+            item => [
+                item.label,
+                item.count
+            ]
+
+        ),
+
+        [],
+
+        [
+            'อันดับ',
+            'ชื่อหุ่นยนต์',
+            'ประเภท',
+            'สี',
+            'หัวใจ'
+        ],
+
+        ...ranking.map(
+
+            (robot, index) => [
+
+                index + 1,
+
+                robot.name,
+
+                robot.type,
+
+                robot.color,
+
+                robot.hearts
+
+            ]
+
+        )
+
+    ];
+
+}
+
+
+/* =====================================
+   27. สร้างกราฟแท่ง
+===================================== */
+
+function renderChart(
+
+    interests,
+
+    robotCount
+
+) {
+
+    const container =
+        $('interestChart');
+
+    container.replaceChildren();
+
+    for (const item of interests) {
+
+        const percent = robotCount > 0
+
+            ? item.count / robotCount * 100
+
+            : 0;
+
+        const wrapper =
+            document.createElement('div');
+
+        wrapper.className =
+            'interest-item';
+
+        const label =
+            document.createElement('div');
+
+        label.className =
+            'interest-label';
+
+        const name =
+            document.createElement('span');
+
+        name.textContent =
+            item.label;
+
+        const value =
+            document.createElement('strong');
+
+        value.textContent =
+
+            item.count + ' (' +
+
+            percent.toFixed(1) + '%)';
+
+        label.append(name, value);
+
+        const bar =
+            document.createElement('div');
+
+        bar.className = 'bar';
+
+        const fill =
+            document.createElement('div');
+
+        fill.className = 'bar-fill';
+
+        fill.style.width =
+            Math.min(100, percent) + '%';
+
+        bar.append(fill);
+
+        wrapper.append(label, bar);
+
+        container.append(wrapper);
+
+    }
+
+}
+
+
+/* =====================================
+   28. สร้างตารางอันดับหุ่นยนต์
+===================================== */
+
+function renderRanking(ranking) {
+
+    const tbody = $('ranking');
+
+    tbody.replaceChildren();
+
+    if (!ranking.length) {
+
+        const tr =
+            document.createElement('tr');
+
+        const td =
+            document.createElement('td');
+
+        td.colSpan = 5;
+
+        td.textContent =
+            'ยังไม่มีหุ่นยนต์ในวันที่เลือก';
+
+        tr.append(td);
+
+        tbody.append(tr);
+
+        return;
+
+    }
+
+    ranking.forEach((robot, index) => {
+
+        const tr =
+            document.createElement('tr');
+
+        const rank =
+            document.createElement('td');
+
+        rank.textContent =
+
+            index === 0 ? '🥇' :
+
+            index === 1 ? '🥈' :
+
+            index === 2 ? '🥉' :
+
+            String(index + 1);
+
+        const name =
+            document.createElement('td');
+
+        name.textContent =
+            robot.name || 'Robot';
+
+        const type =
+            document.createElement('td');
+
+        type.textContent =
+            robot.type || '-';
+
+        const color =
+            document.createElement('td');
+
+        const colorBox =
+            document.createElement('span');
+
+        colorBox.className =
+            'robot-color';
+
+        const validColor =
+            /^#[0-9a-f]{6}$/i.test(
+                robot.color || ''
+            );
+
+        colorBox.style.backgroundColor =
+            validColor
+                ? robot.color
+                : '#94a3b8';
+
+        colorBox.title =
+            validColor
+                ? robot.color
+                : 'ไม่ระบุสี';
+
+        color.append(colorBox);
+
+        const hearts =
+            document.createElement('td');
+
+        hearts.className = 'heart';
+
+        hearts.textContent =
+            '♥ ' + robot.hearts;
+
+        tr.append(
+
+            rank,
+
+            name,
+
+            type,
+
+            color,
+
+            hearts
+
+        );
+
+        tbody.append(tr);
+
+    });
+
+}
+
+
+/* =====================================
+   29. สรุปผลการเข้าร่วมกิจกรรม
+===================================== */
+
+function renderSummary(
+
+    visitors,
+
+    robots,
+
+    applicants,
+
+    interests
+
+) {
+
+    const conversion = visitors > 0
+
+        ? robots / visitors * 100
+
+        : 0;
+
+    const admission = robots > 0
+
+        ? applicants / robots * 100
+
+        : 0;
+
+    const maxCount =
+        interests[0]?.count || 0;
+
+    const topInterests = interests.filter(
+
+        item =>
+            item.count === maxCount &&
+            maxCount > 0
+
+    ).map(item => item.label);
+
+    $('conversionRate').textContent =
+
+        'อัตราส่วนหุ่นยนต์ต่อบัญชีผู้เข้าชม: ' +
+
+        conversion.toFixed(1) + '%';
+
+    $('popularInterest').textContent =
+
+        'ความสนใจที่ได้รับความนิยมสูงสุด: ' +
+
+        (
+            topInterests.length
+
+            ? topInterests.join(', ')
+
+            : 'ยังไม่มีข้อมูล'
+        );
+
+    $('admissionRate').textContent =
+
+        'สัดส่วนหุ่นยนต์ที่สนใจสมัครเรียน IT: ' +
+
+        admission.toFixed(1) + '%';
+
+}
+
+
+/* =====================================
+   30. จัดรูปแบบ CSV
+===================================== */
+
+function csvCell(value) {
+
+    let text = String(value ?? '');
+
+    // ลดความเสี่ยงจากข้อความที่ Excel
+    // อาจตีความเป็นสูตร
+
+    if (
+
+        typeof value === 'string' &&
+
+        /^[\s\uFEFF]*[=+\-@]/.test(text)
+
+    ) {
+
+        text = "'" + text;
+
+    }
+
+    return '"' +
+
+        text.replace(/"/g, '""') +
+
+        '"';
+
+}
+
+
+/* =====================================
+   31. ดาวน์โหลด CSV
+===================================== */
+
+$('csv').onclick = () => {
+
+    if (
+
+        !isAdmin ||
+
+        !csvRows.length ||
+
+        !loadedDate ||
+
+        loadedDate !== $('date').value
+
+    ) {
+
+        return;
+
+    }
+
+    const csv = csvRows.map(
+
+        row => row.map(csvCell).join(',')
+
+    ).join('\r\n');
+
+    const blob = new Blob(
+
+        ['\uFEFF', csv],
+
+        {
+            type: 'text/csv;charset=utf-8;'
+        }
+
+    );
+
+    const url =
+        URL.createObjectURL(blob);
+
+    const link =
+        document.createElement('a');
+
+    link.href = url;
+
+    link.download =
+
+        'IT-SMART-CAMPUS-' +
+
+        loadedDate +
+
+        '.csv';
+
+    document.body.append(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(
+
+        () => URL.revokeObjectURL(url),
+
+        1000
+
+    );
+
+};
+
+
+/* =====================================
+   32. ปุ่มโหลดข้อมูลและเลือกวันที่
+===================================== */
+
+$('load').onclick = loadData;
+
+$('date').addEventListener(
+
+    'change',
+
+    () => {
+
+        requestId++;
+
+        csvRows = [];
+
+        loadedDate = '';
+
+        $('load').disabled = false;
+
+        $('csv').disabled = true;
+
+        clearDashboard();
+
+        $('status').textContent =
+            'กรุณากดดูสถิติเพื่อโหลดวันที่ใหม่';
+
+    }
+
+);
+
+</script>
+
+</body>
+</html>
